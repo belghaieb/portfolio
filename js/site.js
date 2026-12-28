@@ -10,6 +10,7 @@ const header = $('.site-header'), brand = $('.brand'), hero = $('.hero'), photo 
 function fit(el, width, name) {
   const size = parseFloat(getComputedStyle(el).fontSize);
   const next = size * width / $('span', el).offsetWidth;
+  if (!(next > 0 && Number.isFinite(next))) return size;
   root.style.setProperty(name, `${next}px`);
   return next;
 }
