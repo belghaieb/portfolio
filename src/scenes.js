@@ -49,11 +49,11 @@ function roundedRect(shape, w, h, r) {
 }
 function makeBracelet() {
   const plastic = new MeshStandardMaterial({ color: '#d8d0c0', roughness: 0.48 });
-  const dark = new MeshPhysicalMaterial({ color: '#141615', roughness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  const dark = new MeshPhysicalMaterial({ color: '#0d1626', roughness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.2 });
   const metal = new MeshStandardMaterial({ color: '#c9ccd2', roughness: 0.28, metalness: 1 });
   const gold = new MeshStandardMaterial({ color: '#d8b36a', roughness: 0.3, metalness: 1 });
   const chip = new MeshStandardMaterial({ color: '#0b0c0f', roughness: 0.45 });
-  const strapMat = new MeshStandardMaterial({ color: '#1d5c42', roughness: 0.85, transparent: true });
+  const strapMat = new MeshStandardMaterial({ color: '#1c3157', roughness: 0.85, transparent: true });
   const box = (w, h, d, mat, x, y, z, r = 0.012) => { const m = new Mesh(new RoundedBoxGeometry(w, h, d, 2, r), mat); m.position.set(x, y, z); return m; };
   const board = (w, h, color) => box(w, h, 0.05, new MeshStandardMaterial({ color, roughness: 0.5 }), 0, 0, 0, 0.02);
   const pins = (count, x, y0, gap, mat = gold) => {
@@ -116,9 +116,9 @@ const SKY = /* glsl */`
   uniform vec3 uLight;
   vec3 sky(vec3 d){
     float h = max(d.y, 0.0);
-    vec3 c = mix(vec3(.125,.150,.145), vec3(.009,.013,.012), smoothstep(0.0, .42, h));
+    vec3 c = mix(vec3(.105,.135,.205), vec3(.0065,.013,.03), smoothstep(0.0, .42, h));
     float g = max(dot(normalize(vec3(d.x, d.y * 2.2, d.z)), normalize(vec3(uLight.x, uLight.y * 2.2, uLight.z))), 0.0);
-    c += vec3(.50,.54,.50) * (pow(g, 26.0) * .42 + pow(g, 220.0) * .55);
+    c += vec3(.44,.52,.68) * (pow(g, 26.0) * .42 + pow(g, 220.0) * .55);
     return c;
   }`;
 function makeSea(light, segments) {
@@ -154,8 +154,8 @@ function makeSea(light, segments) {
         vec2 g = wave(vPos.xz).yz * mix(1.0, .22, smoothstep(6., 32., dist));
         vec3 n = normalize(vec3(-g.x, 1., -g.y)); vec3 r = reflect(-v, n); r.y = abs(r.y);
         float f = .03 + .97 * pow(1. - max(dot(n, v), 0.), 5.);
-        vec3 c = mix(vec3(.007,.022,.018), sky(r), clamp(f, 0., 1.));
-        c += vec3(.92,1.,.95) * pow(max(dot(r, normalize(uLight)), 0.), 420.) * 1.5;
+        vec3 c = mix(vec3(.006,.019,.044), sky(r), clamp(f, 0., 1.));
+        c += vec3(.86,.93,1.) * pow(max(dot(r, normalize(uLight)), 0.), 420.) * 1.5;
         c = mix(c, sky(vec3(-v.x, 0., -v.z)), smoothstep(18., 48., dist));
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
@@ -185,7 +185,7 @@ function startFilm() {
   const camera = new PerspectiveCamera(35, 1, 0.1, 200);
   addRoom(renderer, scene, 0.42);
   const key = new DirectionalLight('#fff0d8', 2.6); key.position.set(-3, 4, 5);
-  const rim = new DirectionalLight('#d8ffe9', 3.2); rim.position.set(-2, 1.2, -6);
+  const rim = new DirectionalLight('#cfdcff', 3.2); rim.position.set(-2, 1.2, -6);
   const sea = makeSea(new Vector3(-0.2, 0.075, -1).normalize(), innerWidth < 768 ? 140 : 220);
   const { group } = makeBracelet();
   scene.add(key, rim, group, ...sea.objects);
@@ -233,7 +233,7 @@ function startDevice() {
   const camera = new PerspectiveCamera(30, 1, 0.1, 50);
   addRoom(renderer, scene, 0.7);
   const key = new DirectionalLight('#ffffff', 2.4); key.position.set(-3, 4, 5);
-  const rim = new DirectionalLight('#d8ffe9', 2.4); rim.position.set(3, 1, -4);
+  const rim = new DirectionalLight('#cfdcff', 2.4); rim.position.set(3, 1, -4);
   const bracelet = makeBracelet(), g = bracelet.group;
   scene.add(key, rim, g);
   let wide = true, open = 0;
