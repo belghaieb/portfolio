@@ -6,7 +6,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('.year').textContent = new Date().getFullYear();
 
 // The name fills the screen width, then shrinks into the header while the portrait scrolls away.
-const header = $('.site-header'), brand = $('.brand'), hero = $('.hero'), photo = $('.hero-photo');
+const header = $('.site-header'), brand = $('.brand'), photo = $('.hero-photo');
 function fit(el, width, name) {
   const size = parseFloat(getComputedStyle(el).fontSize);
   const next = size * width / $('span', el).offsetWidth;
@@ -24,7 +24,6 @@ function measure() {
 function onScroll() {
   const k = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.55)));
   header.style.setProperty('--k', k);
-  header.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < 60);
   if (!still && scrollY < innerHeight * 1.5) photo.style.setProperty('--shift', `${scrollY * 0.12}px`);
 }
 addEventListener('scroll', onScroll, { passive: true });
