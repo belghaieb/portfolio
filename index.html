@@ -24,7 +24,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <a class="brand" href="#top"><span>Aziz Belghaieb</span></a>
     <nav class="top-nav" aria-label="Main">
       <a href="#work">Work</a>
@@ -38,9 +38,8 @@
     <nav aria-label="Menu">
       <a href="#story">Story</a>
       <a href="#work">Projects</a>
-      <a href="#film">CareFree</a>
-      <a href="#bracelet">The bracelet</a>
       <a href="#fessi">Fessi Optic</a>
+      <a href="#bracelet">CareFree</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -66,13 +65,13 @@
         </article>
         <article class="chapter" data-title="Chapter two" data-sub="The bracelet">
           <figure class="ph a" data-shot="Photo 3"><span>Your hands wiring the bracelet</span></figure>
-          <h2>With Ines Lajnef, I made a bracelet that detects a fall and alerts relatives.</h2>
+          <h2>I built a bracelet for elderly people who live alone. It detects a fall and can alert their family.</h2>
           <figure class="ph b" data-shot="Photo 4"><span>The real bracelet, close up</span></figure>
         </article>
-        <article class="chapter" data-title="Chapter three" data-sub="The web">
-          <figure class="a"><img src="assets/img/tbibi.jpg" width="1800" height="1125" loading="lazy" alt="Appointments page of tbibi"></figure>
-          <h2>A clinic, a marketplace, an invoice tool: I like software people work with.</h2>
-          <figure class="b"><img src="assets/img/cement.jpg" width="1800" height="1125" loading="lazy" alt="Invoice list of Cement Prefacture"></figure>
+        <article class="chapter" id="chapter-web" data-title="Chapter three" data-sub="The web">
+          <figure class="a"><img src="assets/img/tbibi.jpg" width="1400" height="1050" loading="lazy" alt="tbibi home page in French, with the title: la clinique virtuelle qui simplifie votre accès aux soins"></figure>
+          <h2>I like building software that people use at work.</h2>
+          <figure class="b"><img src="assets/img/cement.jpg" width="1400" height="1050" loading="lazy" alt="Cement Prefacture dashboard in French, listing five demo invoices"></figure>
         </article>
         <article class="chapter" data-title="Chapter four" data-sub="What comes next">
           <figure class="ph a" data-shot="Photo 5"><span>You working at your desk</span></figure>
@@ -98,25 +97,29 @@
       </div>
       <div class="work-panels">
         <article id="p-tbibi" class="is-on">
-          <img src="assets/img/tbibi.jpg" width="1800" height="1125" loading="lazy" alt="Appointments page in tbibi, with a list of doctors and three demo appointments">
+          <h3 class="no-js">tbibi</h3>
+          <img src="assets/img/tbibi.jpg" width="1400" height="1050" loading="lazy" alt="tbibi home page in French, with the title: la clinique virtuelle qui simplifie votre accès aux soins">
           <p>A virtual clinic. Patients book appointments and message doctors, and administrators check doctors’ documents before verifying them.</p>
-          <p class="tools">Java, Spring Boot, MySQL, WebSocket, Spring AI, JavaScript</p>
+          <p class="tools">Java, Spring Boot, MySQL, Spring AI, JavaScript</p>
           <a class="text-link" href="https://github.com/belghaieb/tbibi">View tbibi code</a>
         </article>
         <article id="p-shopflow">
-          <img src="assets/img/shopflow.jpg" width="1800" height="1125" loading="lazy" alt="ShopFlow product catalogue with search, filters and demo products">
-          <p>A marketplace with separate spaces for customers, sellers and administrators. Stock is checked before an order is accepted.</p>
+          <h3 class="no-js">ShopFlow</h3>
+          <img src="assets/img/shopflow.jpg" width="1400" height="1050" loading="lazy" alt="ShopFlow home page in French, with buttons to browse the catalogue or become a seller">
+          <p>University project: a marketplace with separate spaces for customers, sellers and administrators. Stock is checked before an order is accepted.</p>
           <p class="tools">Java, Spring Boot 3, JWT, Next.js, TypeScript, Tailwind CSS</p>
           <a class="text-link" href="https://github.com/belghaieb/ShopFlow">View ShopFlow code</a>
         </article>
         <article id="p-cement">
-          <img src="assets/img/cement.jpg" width="1800" height="1125" loading="lazy" alt="Register of scanned demo invoices in Cement Prefacture">
+          <h3 class="no-js">Cement Prefacture</h3>
+          <img src="assets/img/cement.jpg" width="1400" height="1050" loading="lazy" alt="Cement Prefacture dashboard in French, listing five demo invoices">
           <p>It reads scanned supplier invoices, checks them against the purchase order, then lets staff validate or reject them.</p>
           <p class="tools">Java, Spring Boot, MySQL, Tesseract OCR, JavaScript</p>
           <a class="text-link" href="https://github.com/belghaieb/cement-project">View Cement Prefacture code</a>
         </article>
         <article id="p-fessi">
-          <img src="assets/img/fessi.jpg" width="1800" height="1125" loading="lazy" alt="Unfinished Fessi Optic home page in French, showing a pair of glasses">
+          <h3 class="no-js">Fessi Optic</h3>
+          <img src="assets/img/fessi.jpg" width="1400" height="1050" loading="lazy" alt="Fessi Optic page in progress, showing black glasses and three frame colours">
           <p>A website in progress for an optician in Gabes, in French, Arabic and English, with appointment requests.</p>
           <p class="tools">React, TypeScript, Vite, Spring Boot, PostgreSQL</p>
           <a class="text-link" href="#fessi">See the glasses in 3D</a>
@@ -124,15 +127,19 @@
       </div>
     </section>
 
-    <section class="film" id="film" aria-labelledby="film-title">
-      <div class="film-stage">
-        <img class="still" src="assets/img/sea.jpg" width="1600" height="1000" loading="lazy" alt="">
+    <section class="eyewear" id="fessi" aria-labelledby="fessi-title" data-model="assets/models/glasses.glb">
+      <div class="eyewear-stage">
+        <img class="still" src="assets/img/glasses.jpg" width="1600" height="1000" loading="lazy" alt="Rimless sunglasses, 3D model made for Fessi Optic">
         <canvas aria-hidden="true"></canvas>
-        <div class="film-text">
-          <h2 id="film-title">CareFree: fall, detect, alert</h2>
-          <a class="pill" href="#bracelet">Look inside</a>
+        <div class="eyewear-text">
+          <h2 id="fessi-title">Fessi Optic</h2>
+          <p>In progress: a website for an optician in Gabes. <span class="drag">Drag the glasses to turn them.</span></p>
+          <div class="finishes" role="group" aria-label="Frame colour">
+            <button type="button" data-finish="gold" aria-pressed="true">Gold</button>
+            <button type="button" data-finish="silver" aria-pressed="false">Silver</button>
+            <button type="button" data-finish="rose" aria-pressed="false">Rose</button>
+          </div>
         </div>
-        <img class="alert-shot" src="assets/img/carefree-alert.jpg" width="1398" height="211" loading="lazy" alt="Alert on the CareFree dashboard in French: fall detected, heart rate 104 beats per minute, from a simulated bracelet">
       </div>
     </section>
 
@@ -144,37 +151,27 @@
 
     <section class="device" id="bracelet" aria-labelledby="device-title">
       <div class="device-card">
+        <picture>
+          <source media="(max-width: 599px)" srcset="assets/img/bracelet-tall.jpg">
+          <source media="(max-width: 899px)" srcset="assets/img/bracelet-tablet.jpg">
+          <img class="still" src="assets/img/bracelet.jpg" width="1600" height="1000" loading="lazy" alt="3D drawing of the bracelet above a night sea, opened into its five parts">
+        </picture>
+        <canvas aria-hidden="true"></canvas>
         <div class="device-head">
-          <h2 id="device-title">CareFree bracelet<span>Made with Ines Lajnef</span></h2>
-          <p>I built the hardware and firmware. Ines built the app and backend. A student prototype, not a medical device.</p>
+          <h2 id="device-title">CareFree bracelet</h2>
+          <p>For elderly people who live alone. It detects a fall and can alert their family by email. I built the hardware and wrote the firmware. A student prototype, not a medical device.</p>
         </div>
-        <div class="device-stage">
-          <img class="still" src="assets/img/bracelet.jpg" width="1600" height="1000" loading="lazy" alt="3D drawing of the bracelet, opened into its five parts">
-          <canvas aria-hidden="true"></canvas>
-        </div>
+        <div class="device-stage"></div>
         <ul class="tags">
-          <li data-part="case" data-edge="0.82"><button type="button" aria-expanded="false">Case</button><p>Our own CAD design, with a clip on each side for the strap.</p></li>
+          <li data-part="case" data-edge="0.82"><button type="button" aria-expanded="false">Case</button><p>Designed in CAD, with a clip on each side for the strap.</p></li>
           <li data-part="pulse" data-edge="0.32"><button type="button" aria-expanded="false">Heart rate</button><p>MAX30102 sensor, facing the wrist.</p></li>
           <li data-part="motion" data-edge="0.39"><button type="button" aria-expanded="false">Movement</button><p>MPU6050 sensor, read 200 times a second.</p></li>
           <li data-part="esp" data-edge="0.65"><button type="button" aria-expanded="false">The brain</button><p>ESP32-S3. It decides on the wrist whether it was a fall.</p></li>
           <li data-part="lid" data-edge="0.82"><button type="button" aria-expanded="false">Lid</button><p>Closes the case over the board.</p></li>
         </ul>
-        <p class="device-note">3D illustration based on our CAD drawings, simplified.</p>
-      </div>
-    </section>
-
-    <section class="eyewear" id="fessi" aria-labelledby="fessi-title" data-model="assets/models/glasses.glb">
-      <div class="eyewear-stage">
-        <img class="still" src="assets/img/glasses.jpg" width="1600" height="1000" loading="lazy" alt="Rimless sunglasses, 3D model made for Fessi Optic">
-        <canvas aria-hidden="true"></canvas>
-        <div class="eyewear-text">
-          <h2 id="fessi-title">Fessi Optic</h2>
-          <p>In progress: a website for an optician in Gabes. Drag the glasses to turn them.</p>
-          <div class="finishes" role="group" aria-label="Frame colour">
-            <button type="button" data-finish="gold" aria-pressed="true">Gold</button>
-            <button type="button" data-finish="silver" aria-pressed="false">Silver</button>
-            <button type="button" data-finish="rose" aria-pressed="false">Rose</button>
-          </div>
+        <div class="device-note">
+          <p>With Ines Lajnef, app and backend.</p>
+          <p>3D illustration based on our CAD drawings, simplified.</p>
         </div>
       </div>
     </section>
@@ -186,7 +183,7 @@
           <h3 class="label">What I build with</h3>
           <ul>
             <li><b>Backend</b> Java, Spring Boot, Spring Security, JWT, JPA, MySQL, PostgreSQL</li>
-            <li><b>Frontend</b> JavaScript, TypeScript, React, Next.js, Angular, Tailwind CSS</li>
+            <li><b>Frontend</b> JavaScript, TypeScript, React, Next.js, Tailwind CSS</li>
             <li><b>Embedded</b> C++, ESP32-S3, Arduino</li>
             <li><b>AI and documents</b> Python, Spring AI, Tesseract OCR, NLP with TF-IDF</li>
           </ul>
@@ -197,7 +194,7 @@
             <li><b>Degree</b> Computer science (LGLSI2), University of Monastir</li>
             <li><b>Certificate</b> Linux Unhatched, Cisco Networking Academy, November 2024</li>
             <li><b>Networks</b> Linux, Cisco IOS, GNS3, OSPF, VLAN</li>
-            <li><b>Also</b> C, C#, Prolog, compilation, automata</li>
+            <li><b>Also</b> Angular, C, C#, Prolog, compilation, automata</li>
           </ul>
         </div>
       </div>
@@ -215,6 +212,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="footer-box">
     <div class="footer-links">
       <ul>
         <li><a href="https://github.com/belghaieb">GitHub</a></li>
@@ -231,6 +229,7 @@
       <p>© <span class="year">2026</span> Mouhamed Aziz Belghaieb</p>
     </div>
     <p class="footer-name" aria-hidden="true"><span>Aziz Belghaieb</span></p>
+    </div>
   </footer>
 </body>
 </html>

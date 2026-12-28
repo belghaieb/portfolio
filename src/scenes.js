@@ -1,9 +1,9 @@
 // 3D scenes. Source of js/scenes.js: see src/build.mjs.
 import {
-  ACESFilmicToneMapping, BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, Color, CylinderGeometry, DataTexture,
+  ACESFilmicToneMapping, BoxGeometry, CapsuleGeometry, Color, CylinderGeometry, DataTexture,
   DirectionalLight, DoubleSide, BackSide, ExtrudeGeometry, Group, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshPhysicalMaterial,
-  MeshStandardMaterial, Path, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Points, RGBAFormat, Scene, ShaderMaterial,
-  Shape, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer, AdditiveBlending,
+  MeshStandardMaterial, Path, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, RGBAFormat, Scene, ShaderMaterial,
+  Shape, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -116,13 +116,13 @@ const SKY = /* glsl */`
   uniform vec3 uLight;
   vec3 sky(vec3 d){
     float h = max(d.y, 0.0);
-    vec3 c = mix(vec3(.105,.135,.205), vec3(.0065,.013,.03), smoothstep(0.0, .42, h));
+    vec3 c = mix(vec3(.105,.145,.235), vec3(.014,.028,.07), smoothstep(0.0, .62, h));
     float g = max(dot(normalize(vec3(d.x, d.y * 2.2, d.z)), normalize(vec3(uLight.x, uLight.y * 2.2, uLight.z))), 0.0);
     c += vec3(.44,.52,.68) * (pow(g, 26.0) * .42 + pow(g, 220.0) * .55);
     return c;
   }`;
 function makeSea(light, segments) {
-  const uniforms = { uTime: { value: 0 }, uLight: { value: light }, uHit: { value: new Vector2() }, uSince: { value: -1 } };
+  const uniforms = { uTime: { value: 0 }, uLight: { value: light } };
   const sky = new Mesh(new SphereGeometry(80, 32, 24), new ShaderMaterial({
     side: BackSide, depthWrite: false, uniforms,
     vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
@@ -136,14 +136,11 @@ function makeSea(light, segments) {
       }`.replace('#include', '\n#include').replace('fragment>', 'fragment>\n'),
   }));
   const waves = /* glsl */`
-    uniform float uTime, uSince; uniform vec2 uHit;
+    uniform float uTime;
     vec3 wave(vec2 p){
       vec3 s = vec3(0.); float t = uTime;
       #define W(dx,dy,k,a,sp) { vec2 d = vec2(dx,dy); float f = dot(d,p)*k + t*sp; s.x += a*sin(f); s.yz += d*k*a*cos(f); }
       W(.80,.60,.9,.045,.7) W(-.60,.80,1.4,.028,.9) W(.20,.98,2.3,.018,1.3) W(-.92,.39,3.7,.009,1.7) W(.55,-.83,5.9,.005,2.3) W(.98,-.20,9.1,.0028,3.1) W(-.35,-.94,14.3,.0015,4.0)
-      if (uSince >= 0.) { vec2 r = p - uHit; float l = length(r) + .001; float front = uSince * 1.5;
-        float env = exp(-pow((l - front) * .9, 2.)) * exp(-uSince * .42) * .13 + exp(-l * 1.6) * exp(-uSince * 1.1) * .12;
-        float f = l * 7. - uSince * 10.5; s.x += env * sin(f); s.yz += r / l * env * 7. * cos(f); }
       return s; }`;
   const water = new Mesh(new PlaneGeometry(90, 60, segments, segments).rotateX(-Math.PI / 2).translate(0, 0, -20), new ShaderMaterial({
     uniforms,
@@ -161,112 +158,63 @@ function makeSea(light, segments) {
         #include <colorspace_fragment>
       }`,
   }));
-  // Drops thrown up when the bracelet hits the water
-  const count = 140, speed = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) { const a = Math.random() * 6.283, s = 0.35 + Math.random() * 1.1; speed.set([Math.cos(a) * s, 1.4 + Math.random() * 2.4, Math.sin(a) * s], i * 3); }
-  const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(speed, 3));
-  const drops = new Points(geo, new ShaderMaterial({
-    uniforms, transparent: true, depthWrite: false, blending: AdditiveBlending,
-    vertexShader: `uniform float uSince; uniform vec2 uHit; varying float vA; void main(){ float t = max(uSince, 0.);
-      vec3 p = position * t - vec3(0., 3.4 * t * t, 0.); p.xz += uHit; vA = uSince < 0. || p.y < 0. ? 0. : 1. - smoothstep(.7, 1.3, t);
-      vec4 m = viewMatrix * vec4(p,1.); gl_PointSize = 26. / -m.z; gl_Position = projectionMatrix * m; }`,
-    fragmentShader: 'varying float vA; void main(){ float d = length(gl_PointCoord - .5); if (vA <= 0. || d > .5) discard; gl_FragColor = vec4(vec3(.85,.82,.74), vA * (1. - d * 2.) * .8); }',
-  }));
-  drops.frustumCulled = false;
-  return { uniforms, objects: [sky, water, drops] };
+  return { uniforms, objects: [sky, water] };
 }
 
-// Film: the bracelet floats over a night sea, falls in, and the alert appears
-function startFilm() {
-  const root = document.querySelector('.film');
-  const stage = root.querySelector('.film-stage');
-  const renderer = makeRenderer(root.querySelector('canvas'), false);
-  const scene = new Scene();
-  const camera = new PerspectiveCamera(35, 1, 0.1, 200);
-  addRoom(renderer, scene, 0.42);
-  const key = new DirectionalLight('#fff0d8', 2.6); key.position.set(-3, 4, 5);
-  const rim = new DirectionalLight('#cfdcff', 3.2); rim.position.set(-2, 1.2, -6);
-  const sea = makeSea(new Vector3(-0.2, 0.075, -1).normalize(), innerWidth < 768 ? 140 : 220);
-  const { group } = makeBracelet();
-  scene.add(key, rim, group, ...sea.objects);
-  let wide = true, p = 0, since = -1;
-  const resize = () => {
-    const w = stage.clientWidth, h = stage.clientHeight; wide = w / h > 1.1;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  };
-  new ResizeObserver(resize).observe(stage); resize();
-  const START = 0.3, HIT = 0.58;
-  const target = () => { const r = root.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - stage.clientHeight)); };
-  p = target();
-  function frame(dt, time) {
-    p = mix(p, target(), 1 - Math.exp(-dt * 7));
-    const fall = clamp((p - START) / (HIT - START)), wet = fall >= 1, lying = step(0, 1, fall);
-    since = wet ? (since < 0 ? 0 : since + dt) : -1;
-    const bob = wet ? Math.sin(time * 1.6) * 0.035 - 0.5 * Math.exp(-since * 2.2) * Math.abs(Math.cos(since * 4)) : 0;
-    group.position.set(0, mix(2.05 + Math.sin(time * 0.9) * 0.05 * (1 - fall), 0.13, fall * fall) + bob, 0);
-    group.scale.setScalar(wide ? 0.95 : 0.68);
-    group.rotation.set(
-      mix(0.2, -1.32 - Math.PI * 2 * (1 - lying) * (fall > 0 ? 1 : 0), fall > 0 ? 1 : 0) + (fall > 0 ? 0.2 * (1 - lying) : 0),
-      mix(0.45 + Math.sin(time * 0.35) * 0.2, 0.35, lying),
-      wet ? 0.16 + Math.sin(time * 1.1) * 0.05 : 1.2 * Math.sin(fall * Math.PI) + 0.16 * fall,
-    );
-    const after = step(HIT - 0.04, HIT + 0.1, p);
-    camera.position.set(0, mix(1.0, 1.7, after), wide ? 7 : 7.6);
-    camera.lookAt(0, mix(1.3, 0.25, after), 0);
-    sea.uniforms.uTime.value = time; sea.uniforms.uSince.value = since; sea.uniforms.uHit.value.set(0, 0);
-    root.classList.toggle('is-hit', since > 0.6);
-    root.classList.toggle('is-falling', fall > 0.15 && !(since > 0.6));
-    renderer.render(scene, camera);
-  }
-  frame(0, 0);
-  root.classList.add('is-drawn');
-  loop(stage, frame);
-}
-
-// Card: the bracelet opens into its parts while the card scrolls into view
+// Card: the bracelet opens into its parts high above a night sea. The canvas fills the whole card;
+// .device-stage is the free area between the texts where the bracelet sits.
 function startDevice() {
   const root = document.querySelector('.device');
   const card = root.querySelector('.device-card'), stage = root.querySelector('.device-stage');
   const tags = [...root.querySelectorAll('[data-part]')];
-  const renderer = makeRenderer(root.querySelector('canvas'), true);
+  const renderer = makeRenderer(root.querySelector('canvas'), false);
   const scene = new Scene();
-  const camera = new PerspectiveCamera(30, 1, 0.1, 50);
+  const camera = new PerspectiveCamera(30, 1, 0.1, 200);
   addRoom(renderer, scene, 0.7);
   const key = new DirectionalLight('#ffffff', 2.4); key.position.set(-3, 4, 5);
   const rim = new DirectionalLight('#cfdcff', 2.4); rim.position.set(3, 1, -4);
+  const sea = makeSea(new Vector3(-0.3, 0.1, -1).normalize(), innerWidth < 768 ? 140 : 220);
   const bracelet = makeBracelet(), g = bracelet.group;
-  scene.add(key, rim, g);
-  let wide = true, open = 0;
+  scene.add(key, rim, g, ...sea.objects);
+  const HEIGHT = 2.7; // of the bracelet above the water
+  let wide = true, open = 0, w = 1, h = 1;
   const pointer = new Vector2(), eased = new Vector2(), v = new Vector3();
   const resize = () => {
-    const w = stage.clientWidth, h = stage.clientHeight; wide = w / h > 1.1;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.set(0, 0, wide ? 7 : 8); camera.updateProjectionMatrix();
+    const a = card.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    w = card.clientWidth; h = card.clientHeight; wide = b.width / b.height > 1.1;
+    renderer.setSize(w, h, false);
+    camera.aspect = b.width / b.height;
+    camera.position.set(0, 1.3, wide ? 7 : 8); camera.lookAt(0, HEIGHT, 0);
+    camera.setViewOffset(b.width, b.height, a.left - b.left, a.top - b.top, w, h);
   };
-  new ResizeObserver(resize).observe(stage); resize();
+  const watch = new ResizeObserver(resize); watch.observe(card); watch.observe(stage); resize();
   if (matchMedia('(hover: hover)').matches) card.addEventListener('pointermove', (e) => pointer.set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
   function frame(dt, time) {
     const r = stage.getBoundingClientRect();
-    open = mix(open, step(0.35, 0.95, (innerHeight - r.top) / r.height), 1 - Math.exp(-dt * 6));
+    // opens on arrival, then stays open
+    open = Math.max(open, mix(open, step(0.35, 0.95, (innerHeight - r.top) / r.height), 1 - Math.exp(-dt * 6)));
     eased.lerp(pointer, 1 - Math.exp(-dt * 4));
     bracelet.open(open);
     const beat = Math.pow(Math.max(0, Math.sin(time * 4.6)), 8);
     bracelet.led.emissiveIntensity = 1 + beat * 6; bracelet.ledLight.intensity = open * (0.4 + beat * 1.6);
-    g.rotation.set(mix(0.2, wide ? 0.2 : -0.95, open) + eased.y * 0.08, mix(-0.5, wide ? 1.02 : 0.4, open) + eased.x * 0.15, 0);
+    g.rotation.set(mix(0.35, wide ? 0.35 : -0.8, open) + eased.y * 0.08, mix(-0.5, wide ? 1.02 : 0.4, open) + eased.x * 0.15, 0);
     g.scale.setScalar(wide ? mix(1, 1.12, open) : mix(0.9, 0.78, open));
     // keep the opened parts centred
     v.set(0, 0, 0.72 * open).applyEuler(g.rotation).multiplyScalar(g.scale.x); g.position.copy(v).negate();
+    g.position.y += HEIGHT;
     g.updateMatrixWorld(true); camera.updateMatrixWorld();
+    sea.uniforms.uTime.value = time;
     if (innerWidth >= 900) for (const [i, tag] of tags.entries()) {
       const up = i % 2 ? -1 : 1;
       bracelet.anchor(tag.dataset.part, v.set(0, up * (+tag.dataset.edge + 0.22), 0)).project(camera);
-      tag.style.transform = `translate(${((v.x + 1) / 2 * stage.clientWidth).toFixed(1)}px, ${(stage.offsetTop + (1 - v.y) / 2 * stage.clientHeight).toFixed(1)}px)`;
+      tag.style.transform = `translate(${((v.x + 1) / 2 * w).toFixed(1)}px, ${((1 - v.y) / 2 * h).toFixed(1)}px)`;
       tag.style.opacity = step(0.6, 0.95, open);
     } else for (const tag of tags) tag.style.transform = tag.style.opacity = '';
     renderer.render(scene, camera);
   }
   frame(0, 0);
   root.classList.add('is-drawn');
-  loop(stage, frame);
+  loop(card, frame);
 }
 
 /* ---------- The Fessi Optic glasses ---------- */
@@ -337,6 +285,5 @@ const near = (selector, start) => {
   }, { rootMargin: '1200px' });
   io.observe(document.querySelector(selector));
 };
-near('.film', startFilm);
 near('.device', startDevice);
 near('.eyewear', startGlasses);
