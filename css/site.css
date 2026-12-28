@@ -67,8 +67,8 @@ html:not(.js) :is(.menu-open, .chapter-nav, .copy-email, .work-list button) { di
 .site-header > * { pointer-events: auto; }
 /* Plain navy letters on the photo, no outline (Aziz's choice). They turn white as the name shrinks. */
 .brand { --white: min(1, var(--k) * 1.25); position: absolute; left: var(--gutter); top: 18px; color: color-mix(in srgb, #fff calc(var(--white) * 100%), var(--accent)); text-decoration: none; font-size: var(--fit, 9vw); line-height: .8; white-space: nowrap; transform-origin: 0 0; transform: translateY(calc(var(--k) * 6px)) scale(calc(1 - var(--k) * (1 - var(--small, .14)))); }
-/* Job title under the name, in a light blue that goes with the navy. It fades as soon as the page scrolls. */
-.role { position: absolute; left: var(--gutter); top: 16px; font: 700 clamp(20px, 2.3vw, 38px)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; color: var(--soft); transform: translateY(var(--drop, 9vw)); opacity: calc(1 - var(--k) * 6); pointer-events: none; }
+/* Job title under the name, in white. It fades as soon as the page scrolls. */
+.role { position: absolute; left: var(--gutter); top: 16px; font: 700 clamp(20px, 2.3vw, 38px)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; color: #fff; transform: translateY(var(--drop, 9vw)); opacity: calc(1 - var(--k) * 6); pointer-events: none; }
 html:not(.js) .role { display: none; }
 .top-nav { position: absolute; right: var(--gutter); top: 8px; display: flex; gap: 20px; transform: translateY(calc((1 - var(--k) * var(--k) * var(--k) * var(--k)) * var(--drop, 9vw))); }
 .top-nav a, .top-nav button, .menu-close { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; text-transform: uppercase; }
