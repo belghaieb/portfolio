@@ -163,11 +163,11 @@
         </div>
         <div class="device-stage"></div>
         <ul class="tags">
-          <li data-part="case" data-edge="0.82"><button type="button" aria-expanded="false">Case</button><p>Designed in CAD, with a clip on each side for the strap.</p></li>
-          <li data-part="pulse" data-edge="0.32"><button type="button" aria-expanded="false">Heart rate</button><p>MAX30102 sensor, facing the wrist.</p></li>
-          <li data-part="motion" data-edge="0.39"><button type="button" aria-expanded="false">Movement</button><p>MPU6050 sensor, read 200 times a second.</p></li>
-          <li data-part="esp" data-edge="0.65"><button type="button" aria-expanded="false">The brain</button><p>ESP32-S3. It decides on the wrist whether it was a fall.</p></li>
-          <li data-part="lid" data-edge="0.82"><button type="button" aria-expanded="false">Lid</button><p>Closes the case over the board.</p></li>
+          <li data-part="case" data-edge="0.82"><button type="button" aria-expanded="false">Case</button><p><b>CAD design</b>One small box holds the board and both sensors. It has a clip on each side for the strap and a slot on top for the cable.</p></li>
+          <li data-part="pulse" data-edge="0.32"><button type="button" aria-expanded="false">Heart rate</button><p><b>MAX30102, heart-rate sensor</b>It shines light into the skin and reads the heartbeat from what comes back. The bracelet can send a warning if the rate stays below 40 or above 140 for 10 seconds. The pulse never decides if someone fell, because it can go up or down after a fall.</p></li>
+          <li data-part="motion" data-edge="0.39"><button type="button" aria-expanded="false">Movement</button><p><b>MPU6050, motion sensor</b>It measures acceleration and rotation 200 times a second. The bracelet looks for a shock above 2.5 g, then checks if the wrist stays still for the next 5 seconds. That is how it tells a real fall from a clap or a knock on a table.</p></li>
+          <li data-part="esp" data-edge="0.65"><button type="button" aria-expanded="false">The brain</button><p><b>ESP32-S3, main board</b>It runs the program I wrote in C++. A fall is confirmed when a shock is followed by stillness, and there was a drop before it or the wrist changed position. The bracelet decides this itself, without internet, then sends the alert by Bluetooth to a computer nearby.</p></li>
+          <li data-part="lid" data-edge="0.82"><button type="button" aria-expanded="false">Lid</button><p><b>Front cover</b>It closes the case over the main board. Here it is moved forward, so you can see what is inside.</p></li>
         </ul>
         <div class="device-note">
           <p>With Ines Lajnef, app and backend.</p>
@@ -191,7 +191,7 @@
         <div>
           <h3 class="label">What I study</h3>
           <ul>
-            <li><b>Degree</b> Computer science (LGLSI2), University of Monastir</li>
+            <li><b>Degree</b> Computer science (LGLSI3), University of Monastir</li>
             <li><b>Certificate</b> Linux Unhatched, Cisco Networking Academy, November 2024</li>
             <li><b>Networks</b> Linux, Cisco IOS, GNS3, OSPF, VLAN</li>
             <li><b>Also</b> Angular, C, C#, Prolog, compilation, automata</li>

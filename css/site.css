@@ -162,6 +162,9 @@ canvas { opacity: 0; transition: opacity .6s; }
 .tags button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; }
 .tags button::after { content: '+'; flex: none; width: 20px; height: 20px; border: 1px solid; border-radius: 50%; line-height: 17px; text-align: center; transition: transform .3s; }
 .tags button[aria-expanded=true]::after { transform: rotate(45deg); }
+.tags p { max-width: 46ch; font: 400 16px/1.5 'Archivo', Arial, sans-serif; }
+.tags p b { display: block; margin-bottom: 6px; font-weight: 800; }
+@keyframes note { from { opacity: 0; transform: translateY(12px); } }
 .device-note { padding: 0 26px 22px; color: #d5def3; }
 @media (min-width: 900px) {
   .device-card::before { background: linear-gradient(rgb(8 16 38 / .45), transparent 30%), linear-gradient(transparent 74%, rgb(8 16 38 / .75) 92%); }
@@ -172,15 +175,13 @@ canvas { opacity: 0; transition: opacity .6s; }
   .tags { position: absolute; inset: auto 0 70px; display: flex; align-items: end; gap: 20px; }
   .tags li { flex: 1; display: flex; flex-direction: column-reverse; align-items: start; gap: 6px; }
   .device.is-drawn .tags { inset: 0; display: block; padding: 0; pointer-events: none; }
-  .device.is-drawn .tags li { display: block; position: absolute; left: 0; top: 0; }
-  .device.is-drawn .tags button { pointer-events: auto; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; min-height: 36px; padding: 4px 10px; background: rgb(6 14 40 / .88); }
-  /* An open note lies over its own part. All were checked not to cover another tag. */
-  .device.is-drawn .tags p { position: absolute; width: 230px; transform: translate(-50%, 26px); padding: 12px 14px; background: var(--ink); }
-  .device.is-drawn .tags li:nth-child(even) p { transform: translate(-50%, calc(-100% - 26px)); }
-  /* These two open sideways, away from the neighbouring tag */
-  .device.is-drawn .tags li[data-part=case] p { transform: translate(calc(-100% + 44px), 26px); }
-  .device.is-drawn .tags li[data-part=esp] p { transform: translate(-44px, 26px); }
-  .device.is-drawn .tags li:has([aria-expanded=true]) { z-index: 2; }
+  .device.is-drawn .tags li { display: block; }
+  /* js/scenes.js moves each button with `translate` to follow its part */
+  .device.is-drawn .tags button { pointer-events: auto; position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; min-height: 36px; padding: 4px 10px; background: rgb(6 14 40 / .88); }
+  .tags button[aria-expanded=true], .device.is-drawn .tags button[aria-expanded=true] { background: #fff; color: var(--ink); }
+  /* Every text opens in the same place: the free space on the right of the bracelet */
+  .js .tags p { position: absolute; right: 26px; bottom: 60px; width: min(340px, 24vw); padding: 18px 20px; background: rgb(6 14 40 / .92); border-top: 3px solid #fff; animation: note .35s var(--out); }
+  .device.is-drawn .tags p { bottom: auto; top: 250px; }
 }
 
 .eyewear { background: radial-gradient(90% 80% at 50% 42%, #2a3346, var(--ink)); color: #fff; }

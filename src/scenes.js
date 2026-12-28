@@ -207,9 +207,9 @@ function startDevice() {
     if (innerWidth >= 900) for (const [i, tag] of tags.entries()) {
       const up = i % 2 ? -1 : 1;
       bracelet.anchor(tag.dataset.part, v.set(0, up * (+tag.dataset.edge + 0.22), 0)).project(camera);
-      tag.style.transform = `translate(${((v.x + 1) / 2 * w).toFixed(1)}px, ${((1 - v.y) / 2 * h).toFixed(1)}px)`;
-      tag.style.opacity = step(0.6, 0.95, open);
-    } else for (const tag of tags) tag.style.transform = tag.style.opacity = '';
+      tag.firstElementChild.style.translate = `${((v.x + 1) / 2 * w).toFixed(1)}px ${((1 - v.y) / 2 * h).toFixed(1)}px`;
+      tag.firstElementChild.style.opacity = step(0.6, 0.95, open);
+    } else for (const tag of tags) tag.firstElementChild.style.translate = tag.firstElementChild.style.opacity = '';
     renderer.render(scene, camera);
   }
   frame(0, 0);
